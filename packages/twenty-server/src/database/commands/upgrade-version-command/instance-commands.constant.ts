@@ -350,6 +350,7 @@ import { DropViewVisibilityFastInstanceCommand } from 'src/database/commands/upg
 import { AddListPinnedFieldMetadataIdToViewFastInstanceCommand } from 'src/database/commands/upgrade-version-command/2-65/2-65-instance-command-fast-1795713501522-add-list-pinned-field-metadata-id-to-view';
 import { RelaxViewDeletedAtSlowInstanceCommand } from 'src/database/commands/upgrade-version-command/2-65/2-65-instance-command-slow-1795715543417-relax-view-deleted-at';
 import { AddEventMetadataFastInstanceCommand } from 'src/database/commands/upgrade-version-command/2-65/2-65-instance-command-fast-1795715951047-add-event-metadata';
+import { AddEventMetadataCapabilitiesFastInstanceCommand } from 'src/database/commands/upgrade-version-command/2-65/2-65-instance-command-fast-1795716268779-add-event-metadata-capabilities';
 
 export const INSTANCE_COMMANDS = [
   AddViewFieldGroupIdIndexOnViewFieldFastInstanceCommand,
@@ -702,4 +703,5 @@ export const INSTANCE_COMMANDS = [
   AddListPinnedFieldMetadataIdToViewFastInstanceCommand,
   RelaxViewDeletedAtSlowInstanceCommand,
   AddEventMetadataFastInstanceCommand,
+  AddEventMetadataCapabilitiesFastInstanceCommand,
 ];
