@@ -9,14 +9,18 @@ import {
   type CreateStandardViewFieldArgs,
 } from 'src/engine/workspace-manager/twenty-standard-application/utils/view-field/create-standard-view-field-flat-metadata.util';
 
-const INBOX_THREAD_VIEW_NAMES = [
-  'open',
-  'needsInput',
-  'mentions',
-  'assignedToMe',
-  'snoozed',
-  'done',
-] as const satisfies readonly AllStandardObjectViewName<'agentChatThread'>[];
+type InboxThreadViewName = AllStandardObjectViewName<'agentChatThread'>;
+
+const INBOX_THREAD_VIEW_NAMES = Object.values({
+  open: 'open',
+  needsInput: 'needsInput',
+  mentions: 'mentions',
+  assignedToMe: 'assignedToMe',
+  snoozed: 'snoozed',
+  done: 'done',
+} as const satisfies {
+  [ViewName in InboxThreadViewName]: ViewName;
+});
 
 export const computeStandardAgentChatThreadViewFields = (
   args: Omit<CreateStandardViewFieldArgs<'agentChatThread'>, 'context'>,
