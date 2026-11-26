@@ -4,7 +4,7 @@ import { AgentChatMemberMessagePlacement } from 'src/engine/metadata-modules/ai/
 import { backfillWorkspaceChatThreadOwnerGrants } from 'src/engine/metadata-modules/ai/ai-chat/utils/backfill-workspace-chat-thread-owner-grants.util';
 import { LinkChatMessageSendersToWorkspaceMembersCommand } from 'src/database/commands/upgrade-version-command/2-44/2-44-workspace-command-1790605326331-link-chat-message-senders-to-workspace-members.command';
 import { AgentHistoryWorkspaceStorageService } from 'src/engine/metadata-modules/ai/ai-history/services/agent-history-workspace-storage.service';
-import { LEGACY_INBOX_OBJECT_NAMES } from 'src/engine/metadata-modules/ai/ai-history/constants/legacy-inbox-object-names.constant';
+import { LEGACY_INBOX_OBJECT_NAMES_BY_LEGACY_NAME } from 'src/engine/metadata-modules/ai/ai-history/constants/legacy-inbox-object-names-by-legacy-name.constant';
 import { STANDARD_OBJECTS } from 'twenty-shared/metadata';
 import { withWorkspaceContext } from 'src/engine/twenty-orm/storage/orm-workspace-context.storage';
 import { AgentChatMemberMessagePartsService } from 'src/engine/metadata-modules/ai/ai-chat/services/agent-chat-member-message-parts.service';
@@ -76,7 +76,7 @@ const SCHEMA = getWorkspaceSchemaName(WORKSPACE_ID);
     });
     const storage = new AgentHistoryUpgradeStorageService(dataSource);
     const inboxObjectNamesResolver = {
-      resolve: async () => LEGACY_INBOX_OBJECT_NAMES,
+      resolve: async () => LEGACY_INBOX_OBJECT_NAMES_BY_LEGACY_NAME,
     };
     const workspaceStorage = new AgentHistoryWorkspaceStorageService(
       dataSource,
