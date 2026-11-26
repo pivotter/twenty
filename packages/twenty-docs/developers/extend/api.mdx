@@ -63,6 +63,20 @@ GET /rest/people?fields=id,name,emails,company
 
 When `fields` is omitted on an object with more than 200 readable fields, each record returns a default set of 200 fields: `id`, the label and image identifier fields, `createdAt`, `updatedAt`, `deletedAt`, `position`, then standard fields before custom fields, ordered by name. Pass `fields` explicitly to read any field beyond that default set.
 
+## Common pitfalls
+
+There is no static API reference, so a few behaviors are easy to get wrong:
+
+### Metadata API
+
+- **Select option values must be UPPER_SNAKE_CASE.** The `value` of a `SELECT` / `MULTI_SELECT` option must be a snake_case string written in uppercase (e.g. `NEW_BUILD`), at most 63 characters. Values such as `new-build` or `active` are rejected with `Value must be in UPPER_CASE and follow snake_case`.
+- **Metadata list queries return 10 items by default.** The metadata connections (`objects`, `fields`, ...) apply `paging: { first: 10 }` when you omit `paging`. Pass `paging: { first: 100 }` or paginate with `after`, or you silently see an arbitrary subset of your metadata.
+- **Relation fields need a complete `relationCreationPayload`.** When creating a relation field via the Metadata API, the payload must include `type` (`MANY_TO_ONE` / `ONE_TO_MANY`), `targetFieldLabel` and `targetFieldIcon`. All three are validated as required, and omitting one fails with `Relation creation payload is invalid`.
+
+### Core API
+
+- **Update mutations take `data`.** `updateOneX` arguments are `{ id, data }` and `updateManyX` arguments are `{ filter, data }`. The changed fields go inside `data`, not a top-level `update` key.
+
 ## Rate limits
 
 | Limit | Value |
