@@ -188,14 +188,12 @@ const SCHEMA = getWorkspaceSchemaName(WORKSPACE_ID);
       'agentChatThread',
       workspaceStorage,
       orm,
-      inboxObjectNamesResolver,
     );
 
     const messages = new AgentHistoryRepository<AgentMessageWorkspaceEntity>(
       'agentMessage',
       workspaceStorage,
       orm,
-      inboxObjectNamesResolver,
     );
 
     const readRoute = async () => {
@@ -212,14 +210,12 @@ const SCHEMA = getWorkspaceSchemaName(WORKSPACE_ID);
       'agentTurn',
       workspaceStorage,
       orm,
-      inboxObjectNamesResolver,
     );
     const messageParts =
       new AgentHistoryRepository<AgentMessagePartWorkspaceEntity>(
         'agentMessagePart',
         workspaceStorage,
         orm,
-        inboxObjectNamesResolver,
       );
 
     const chatSharing = {
